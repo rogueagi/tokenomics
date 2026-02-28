@@ -1,0 +1,57 @@
+name: Bug Report
+description: Report a bug or unexpected behavior
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of the bug.
+      placeholder: What happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Steps to reproduce the behavior.
+      placeholder: |
+        1. Run `tokenomics track`
+        2. Wait for 5 minutes
+        3. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What you expected to happen.
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual Behavior
+      description: What actually happened.
+
+  - type: checkboxes
+    id: environment
+    attributes:
+      label: Environment
+      description: Check all that apply.
+      options:
+        - label: "macOS"
+        - label: "Linux"
+        - label: "Windows"
+        - label: "Node 18"
+        - label: "Node 20"
+        - label: "Node 22"
+
+  - type: input
+    id: version
+    attributes:
+      label: Tokenomics Version
+      description: Output of `tokenomics --version`
+      placeholder: "0.1.0"

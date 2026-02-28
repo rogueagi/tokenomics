@@ -1,0 +1,48 @@
+[
+  {
+    "parentUuid": "abc-123",
+    "type": "assistant",
+    "sessionId": "sess-001",
+    "timestamp": "2026-02-27T12:00:00.000Z",
+    "message": {
+      "model": "claude-opus-4-6",
+      "id": "msg_test_001",
+      "type": "message",
+      "role": "assistant",
+      "content": [{ "type": "text", "text": "Hello" }],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 100,
+        "output_tokens": 50,
+        "cache_creation_input_tokens": 500,
+        "cache_read_input_tokens": 2000
+      }
+    }
+  },
+  {
+    "parentUuid": "abc-124",
+    "type": "assistant",
+    "sessionId": "sess-001",
+    "timestamp": "2026-02-27T12:05:00.000Z",
+    "message": {
+      "model": "claude-sonnet-4-5-20250514",
+      "id": "msg_test_002",
+      "type": "message",
+      "role": "assistant",
+      "content": [{ "type": "text", "text": "Sure" }],
+      "stop_reason": "end_turn",
+      "usage": {
+        "input_tokens": 200,
+        "output_tokens": 100,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 5000
+      }
+    }
+  },
+  {
+    "type": "user",
+    "sessionId": "sess-001",
+    "timestamp": "2026-02-27T12:01:00.000Z",
+    "message": { "role": "user", "content": "test prompt" }
+  }
+]

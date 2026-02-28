@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>tokenomics - Know what your AI costs</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <h1>tokenomics</h1>
+        <span class="tagline">Know what your AI costs.</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="nav-content">
+      <button class="nav-tab active" data-tab="overview">Overview</button>
+      <button class="nav-tab" data-tab="sessions">Sessions</button>
+      <button class="nav-tab" data-tab="by-tool">By Tool</button>
+      <button class="nav-tab" data-tab="by-model">By Model</button>
+      <button class="nav-tab" data-tab="by-feature">By Feature</button>
+      <button class="nav-tab" data-tab="rate-limits">Rate Limits</button>
+      <button class="nav-tab" data-tab="optimization">Optimization</button>
+      <button class="nav-tab" data-tab="budget">Budget</button>
+    </div>
+  </nav>
+
+  <main class="main">
+    <!-- Overview -->
+    <section id="tab-overview" class="tab-section active">
+      <div class="stat-cards">
+        <div class="card stat-card" id="stat-today">
+          <div class="stat-label">Today</div>
+          <div class="stat-value" id="stat-today-cost">$0.00</div>
+          <div class="stat-details">
+            <span id="stat-today-input">0 input</span>
+            <span class="stat-sep">/</span>
+            <span id="stat-today-output">0 output tokens</span>
+          </div>
+          <div class="stat-events"><span id="stat-today-events">0</span> events</div>
+        </div>
+        <div class="card stat-card" id="stat-week">
+          <div class="stat-label">This Week</div>
+          <div class="stat-value" id="stat-week-cost">$0.00</div>
+          <div class="stat-details">
+            <span id="stat-week-input">0 input</span>
+            <span class="stat-sep">/</span>
+            <span id="stat-week-output">0 output tokens</span>
+          </div>
+          <div class="stat-events"><span id="stat-week-events">0</span> events</div>
+        </div>
+        <div class="card stat-card" id="stat-month">
+          <div class="stat-label">This Month</div>
+          <div class="stat-value" id="stat-month-cost">$0.00</div>
+          <div class="stat-details">
+            <span id="stat-month-input">0 input</span>
+            <span class="stat-sep">/</span>
+            <span id="stat-month-output">0 output tokens</span>
+          </div>
+          <div class="stat-events"><span id="stat-month-events">0</span> events</div>
+        </div>
+      </div>
+      <div class="card chart-card">
+        <h2 class="card-title">Daily Spend (Last 30 Days)</h2>
+        <div class="chart-container">
+          <canvas id="chart-daily-spend"></canvas>
+        </div>
+        <div class="empty-state hidden" id="overview-empty">No spend data yet. Start using AI tools and tokenomics will track your costs.</div>
+      </div>
+    </section>
+
+    <!-- Sessions -->
+    <section id="tab-sessions" class="tab-section">
+      <div class="card">
+        <h2 class="card-title">Sessions</h2>
+        <div class="table-wrap">
+          <table id="sessions-table">
+            <thead>
+              <tr>
+                <th>Label</th>
+                <th>Started</th>
+                <th>Duration</th>
+                <th>Cost</th>
+                <th>Input Tokens</th>
+                <th>Output Tokens</th>
+                <th>Models Used</th>
+              </tr>
+            </thead>
+            <tbody id="sessions-tbody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state hidden" id="sessions-empty">No sessions recorded yet.</div>
+      </div>
+    </section>
+
+    <!-- By Tool -->
+    <section id="tab-by-tool" class="tab-section">
+      <div class="section-grid">
+        <div class="card chart-card">
+          <h2 class="card-title">Spend by Tool</h2>
+          <div class="chart-container chart-container-square">
+            <canvas id="chart-by-tool"></canvas>
+          </div>
+          <div class="empty-state hidden" id="by-tool-empty">No tool usage data yet.</div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Tool Breakdown</h2>
+          <div class="table-wrap">
+            <table id="by-tool-table">
+              <thead>
+                <tr>
+                  <th>Tool</th>
+                  <th>Cost</th>
+                  <th>Input Tokens</th>
+                  <th>Output Tokens</th>
+                  <th>Events</th>
+                </tr>
+              </thead>
+              <tbody id="by-tool-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- By Model -->
+    <section id="tab-by-model" class="tab-section">
+      <div class="section-grid">
+        <div class="card chart-card">
+          <h2 class="card-title">Spend by Model</h2>
+          <div class="chart-container">
+            <canvas id="chart-by-model"></canvas>
+          </div>
+          <div class="empty-state hidden" id="by-model-empty">No model usage data yet.</div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Model Breakdown</h2>
+          <div class="table-wrap">
+            <table id="by-model-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>Cost</th>
+                  <th>Input Tokens</th>
+                  <th>Output Tokens</th>
+                  <th>Events</th>
+                </tr>
+              </thead>
+              <tbody id="by-model-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- By Feature -->
+    <section id="tab-by-feature" class="tab-section">
+      <div class="section-grid">
+        <div class="card chart-card">
+          <h2 class="card-title">Spend by Feature</h2>
+          <div class="chart-container">
+            <canvas id="chart-by-feature"></canvas>
+          </div>
+          <div class="empty-state hidden" id="by-feature-empty">No feature/label data yet.</div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">Feature Breakdown</h2>
+          <div class="table-wrap">
+            <table id="by-feature-table">
+              <thead>
+                <tr>
+                  <th>Feature / Label</th>
+                  <th>Cost</th>
+                  <th>Input Tokens</th>
+                  <th>Output Tokens</th>
+                  <th>Events</th>
+                </tr>
+              </thead>
+              <tbody id="by-feature-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rate Limits -->
+    <section id="tab-rate-limits" class="tab-section">
+      <h2 class="section-title">Rate Limit Status</h2>
+      <div id="rate-limits-cards" class="rate-limit-grid"></div>
+      <div class="empty-state hidden" id="rate-limits-empty">No rate limit data available.</div>
+    </section>
+
+    <!-- Optimization -->
+    <section id="tab-optimization" class="tab-section">
+      <h2 class="section-title">Optimization Suggestions</h2>
+      <div id="optimization-cards" class="optimization-grid"></div>
+      <div class="empty-state hidden" id="optimization-empty">No optimization suggestions yet. Use AI tools and tokenomics will analyze your usage patterns.</div>
+    </section>
+
+    <!-- Budget -->
+    <section id="tab-budget" class="tab-section">
+      <h2 class="section-title">Budget Status</h2>
+      <div id="budget-gauges" class="budget-grid"></div>
+      <div class="empty-state hidden" id="budget-empty">No budgets configured. Use <code>tokenomics budget set --daily 5.00</code> to set a budget.</div>
+      <div class="card" style="margin-top: 1.5rem;">
+        <h2 class="card-title">Alert History</h2>
+        <div class="table-wrap">
+          <table id="alerts-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Type</th>
+                <th>Message</th>
+                <th>Threshold</th>
+                <th>Actual</th>
+              </tr>
+            </thead>
+            <tbody id="alerts-tbody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state hidden" id="alerts-empty">No alerts triggered yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>All data stays local. No telemetry.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "lastComputedDate": "2026-02-28",
+  "dailyActivity": [
+    { "date": "2026-02-27", "messageCount": 150, "sessionCount": 2, "toolCallCount": 50 },
+    { "date": "2026-02-28", "messageCount": 80, "sessionCount": 1, "toolCallCount": 30 }
+  ],
+  "dailyModelTokens": [
+    { "date": "2026-02-27", "tokensByModel": { "claude-opus-4-6": 50000, "claude-sonnet-4-5-20250514": 20000 } },
+    { "date": "2026-02-28", "tokensByModel": { "claude-opus-4-6": 30000 } }
+  ],
+  "modelUsage": {
+    "claude-opus-4-6": {
+      "inputTokens": 5000,
+      "outputTokens": 25000,
+      "cacheReadInputTokens": 500000,
+      "cacheCreationInputTokens": 50000,
+      "webSearchRequests": 0,
+      "costUSD": 0,
+      "contextWindow": 0,
+      "maxOutputTokens": 0
+    }
+  },
+  "totalSessions": 3,
+  "totalMessages": 230,
+  "firstSessionDate": "2026-02-27T10:00:00.000Z"
+}

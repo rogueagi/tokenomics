@@ -1,0 +1,44 @@
+name: New Collector
+description: Propose a collector for a new AI tool
+title: "[Collector]: "
+labels: ["collector", "enhancement"]
+body:
+  - type: input
+    id: tool_name
+    attributes:
+      label: Tool Name
+      description: Name of the AI tool (e.g., "Windsurf", "Cody", "Aider").
+      placeholder: Tool Name
+    validations:
+      required: true
+
+  - type: textarea
+    id: data_source
+    attributes:
+      label: Data Source Location
+      description: Where does this tool store usage data? (log files, API, SQLite DB, etc.)
+      placeholder: |
+        e.g., ~/.cursor/usage.json
+        e.g., API endpoint at https://api.tool.com/usage
+    validations:
+      required: true
+
+  - type: textarea
+    id: data_format
+    attributes:
+      label: Data Format Description
+      description: What does the data look like? Include a sample if possible.
+      placeholder: |
+        JSON format with fields:
+        - model: string
+        - input_tokens: number
+        - output_tokens: number
+
+  - type: textarea
+    id: rate_limits
+    attributes:
+      label: Rate Limit Information
+      description: Any known rate limits, quotas, or usage caps for this tool.
+      placeholder: |
+        e.g., 500 requests/day on free tier
+        e.g., No known rate limits

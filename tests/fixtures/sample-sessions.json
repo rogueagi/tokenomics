@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sess-001",
+    "label": "auth-refactor",
+    "startedAt": "2026-02-27T10:00:00.000Z",
+    "endedAt": "2026-02-27T12:30:00.000Z",
+    "totalCost": 12.47,
+    "totalInputTokens": 50000,
+    "totalOutputTokens": 25000
+  },
+  {
+    "id": "sess-002",
+    "label": "bug-fix",
+    "startedAt": "2026-02-28T09:00:00.000Z",
+    "endedAt": null,
+    "totalCost": 3.22,
+    "totalInputTokens": 15000,
+    "totalOutputTokens": 8000
+  }
+]
