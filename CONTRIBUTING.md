@@ -39,7 +39,7 @@ git commit -m "fix: correct haiku pricing"
 git commit -m "docs: update config examples"
 ```
 
-Prefixes: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `perf`.
+Prefixes: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `perf`, `pricing`.
 
 6. **Push and open a PR:**
 

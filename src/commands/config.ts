@@ -30,11 +30,11 @@ export function configSetup(): void {
   console.log(`  Port:         ${config.dashboard.port}`);
   console.log(`  Auto-open:    ${config.dashboard.auto_open ? 'yes' : 'no'}`);
 
-  console.log(chalk.gray('\nUse "tokenomics config:set <key> <value>" to update settings.'));
+  console.log(chalk.gray('\nUse "tokenomics config set <key> <value>" to update settings.'));
   console.log(chalk.gray('Examples:'));
-  console.log(chalk.gray('  tokenomics config:set budgets.daily 20'));
-  console.log(chalk.gray('  tokenomics config:set anthropic.key sk-ant-...'));
-  console.log(chalk.gray('  tokenomics config:set alerts.slack https://hooks.slack.com/...'));
+  console.log(chalk.gray('  tokenomics config set budgets.daily 20'));
+  console.log(chalk.gray('  tokenomics config set anthropic.key sk-ant-...'));
+  console.log(chalk.gray('  tokenomics config set alerts.slack https://hooks.slack.com/...'));
   console.log();
 }
 

@@ -8,6 +8,11 @@
 
 ---
 
+<!-- Screenshot: terminal live tracker -->
+![Terminal Tracker](docs/screenshots/terminal-tracker.png)
+
+---
+
 ## The Problem
 
 AI coding tools are incredible. But the pricing is opaque. You're paying per token across Claude Code, Cursor, Copilot, and raw API usage -- with no unified way to see what you're actually spending. Tokenomics gives you a single dashboard for all of it.
@@ -101,6 +106,9 @@ Launch a local web dashboard with charts and time-series data.
 tokenomics dashboard                 # Opens http://localhost:3847
 tokenomics dashboard --port 8080     # Custom port
 ```
+
+<!-- Screenshot: web dashboard -->
+![Web Dashboard](docs/screenshots/dashboard.png)
 
 ### `tokenomics config`
 

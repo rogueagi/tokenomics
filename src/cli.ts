@@ -78,15 +78,17 @@ export function run(): void {
       dashboardCommand(options);
     });
 
-  program
+  const config = program
     .command('config')
-    .description('Interactive configuration setup')
+    .description('Configure tool connections and settings');
+
+  config
     .action(() => {
       configSetup();
     });
 
-  program
-    .command('config:set')
+  config
+    .command('set')
     .description('Set a configuration value')
     .argument('<key>', 'Config key (dot-notation, e.g., budgets.daily)')
     .argument('<value>', 'Value to set')
